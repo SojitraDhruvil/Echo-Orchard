@@ -1,0 +1,38 @@
+# Echo Orchard
+
+Echo Orchard is a tiny local-first web app for turning messy thoughts into “living specimens” and one small next action.
+
+It is intentionally a little unusual: part journal, part task-shrinker, part animated garden. Everything stays in the browser through `localStorage`; there is no backend and no account.
+
+## Run it
+
+Open `index.html` directly in a browser, or serve the folder locally:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then visit:
+
+```text
+http://127.0.0.1:4173
+```
+
+## What it does
+
+- Plant a worry, task, idea, memory, or question.
+- Rate pressure and clarity.
+- The app classifies the thought into a fictional specimen.
+- It generates a reframe and one deliberately tiny next action.
+- The specimen appears in an animated canvas orchard.
+- You can nudge a card for a new action, compost it, export your garden, or import it later.
+
+## Files
+
+- `index.html` — app structure
+- `styles.css` — visual design and responsive layout
+- `app.js` — local storage, generation logic, canvas animation, import/export
+
+## Build note
+
+This first version uses plain HTML/CSS/JavaScript on purpose: no install step, no API key, no database, and no framework lock-in.

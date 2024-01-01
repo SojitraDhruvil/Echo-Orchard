@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1020" />
+    <title>Echo Orchard</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230c1020'/%3E%3Ccircle cx='32' cy='27' r='15' fill='%238df0b5'/%3E%3Cpath d='M32 43c0-12 13-12 13-25M32 43c0-12-13-12-13-25' stroke='%23f4cb74' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div class="eyebrow">local-first thought alchemy</div>
+        <h1>Echo Orchard</h1>
+        <p>
+          Plant a worry, wish, task, or strange half-idea. The orchard turns it
+          into a living specimen and one tiny next action.
+        </p>
+        <div class="hero-actions">
+          <button class="ghost-button" id="promptButton" type="button">Give me a strange prompt</button>
+          <button class="ghost-button" id="whisperButton" type="button">Ask the orchard</button>
+        </div>
+      </section>
+
+      <section class="composer panel" aria-labelledby="composer-title">
+        <div class="section-heading">
+          <span class="dot"></span>
+          <h2 id="composer-title">Plant something</h2>
+        </div>
+        <form id="seedForm">
+          <label for="thoughtInput">What is moving around in your head?</label>
+          <textarea
+            id="thoughtInput"
+            name="thought"
+            rows="5"
+            maxlength="360"
+            placeholder="Example: I need to start my portfolio but it feels too big and I keep avoiding it."
+            required
+          ></textarea>
+
+          <div class="controls-grid">
+            <label class="slider-card" for="pressureInput">
+              <span>Pressure</span>
+              <strong id="pressureValue">5</strong>
+              <input id="pressureInput" type="range" min="1" max="10" value="5" />
+            </label>
+
+            <label class="slider-card" for="clarityInput">
+              <span>Clarity</span>
+              <strong id="clarityValue">4</strong>
+              <input id="clarityInput" type="range" min="1" max="10" value="4" />
+            </label>
+
+            <label class="select-card" for="kindInput">
+              <span>Kind</span>
+              <select id="kindInput">
+                <option value="worry">worry</option>
+                <option value="task">task</option>
+                <option value="idea">idea</option>
+                <option value="memory">memory</option>
+                <option value="question">question</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">Plant in the orchard</button>
+        </form>
+      </section>
+
+      <section class="garden panel" aria-labelledby="garden-title">
+        <div class="garden-top">
+          <div class="section-heading">
+            <span class="dot"></span>
+            <h2 id="garden-title">Living map</h2>
+          </div>
+          <div class="garden-actions">
+            <button class="tiny-button" id="exportButton" type="button">Export</button>
+            <label class="tiny-button file-button" for="importFile">Import</label>
+            <input id="importFile" type="file" accept="application/json" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <article>
+            <span>specimens</span>
+            <strong id="seedCount">0</strong>
+          </article>
+          <article>
+            <span>avg pressure</span>
+            <strong id="avgPressure">0</strong>
+          </article>
+          <article>
+            <span>compost</span>
+            <strong id="compostCount">0</strong>
+          </article>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="orchardCanvas" width="900" height="520" aria-label="Animated orchard map"></canvas>
+          <div class="empty-state" id="emptyState">
+            <span>🌱</span>
+            <p>The orchard is quiet. Plant the first thought.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="entries panel" aria-labelledby="entries-title">
+        <div class="section-heading">
+          <span class="dot"></span>
+          <h2 id="entries-title">Specimen cards</h2>
+        </div>
+        <div class="entry-list" id="entryList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
