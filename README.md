@@ -38,3 +38,4 @@ http://127.0.0.1:4173
 This first version uses plain HTML/CSS/JavaScript on purpose: no install step, no API key, no database, and no framework lock-in.
 Commit 1: weekday 2024-01-01
 Commit 2: weekday 2024-01-02
+Commit 3: weekday 2024-01-03
